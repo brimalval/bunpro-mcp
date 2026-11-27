@@ -20,6 +20,7 @@ from src.api_client import (
     set_request_frontend_api_token,
 )
 
+from src.bridge_api import router as bridge_router
 from src.tools.companion import register_companion_tools
 from src.tools.vocabulary import register_vocab_tools
 
@@ -61,8 +62,10 @@ mcp: Final[FastMCP] = FastMCP(
     name="Bunpro MCP",
     instructions=(
         "Bunpro review companion. When the user asks about a card they are "
-        "reviewing, call find_review_card, then get_card_context; use "
-        "get_grammar_point and lookup_wanikani to go deeper. Read-only."
+        "reviewing, call get_current_card first (exact card from the browser "
+        "extension); if the bridge is inactive, use find_review_card then "
+        "get_card_context. Use get_grammar_point and lookup_wanikani to go "
+        "deeper. Read-only."
     ),
     host=CONFIG.host,
     port=CONFIG.port,
@@ -162,6 +165,7 @@ def create_app() -> FastAPI:
             reset_request_frontend_api_token(token)
 
     _ = app.middleware("http")(frontend_api_token_context)
+    app.include_router(bridge_router)  # must precede the catch-all mount
     app.mount("/", STREAMABLE_HTTP_APP, name="bunpro-streamable-http")
     return app
 

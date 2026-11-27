@@ -6,6 +6,7 @@ from mcp.server.fastmcp import FastMCP
 
 from src.api_client import resolve_frontend_api_token
 from src.cache import get_pending_reviews_cache
+from src.core import bridge
 from src.core.cards import ReviewCard, parse_quiz_index
 from src.core.matching import find_cards
 from src.core import wanikani
@@ -36,7 +37,9 @@ def _summary(card: ReviewCard) -> dict[str, object]:
 async def find_review_card(
     query: str, limit: int = 5, refresh: bool = False
 ) -> dict[str, object]:
-    """Find the Bunpro review card the user is asking about. START HERE during reviews.
+    """Find the Bunpro review card the user is asking about, by searching text.
+
+    Use when get_current_card reports bridge_active=false (no browser extension).
 
     Searches every card in the current review session, both not-yet-answered
     ("pending") and just-answered ("answered") ones, for a pasted fragment:
@@ -114,6 +117,62 @@ async def get_card_context(card_id: str) -> dict[str, object]:
     )
 
 
+async def get_current_card() -> dict[str, object]:
+    """Get the card the user has on screen in Bunpro right now. TRY THIS FIRST.
+
+    Works when the Bunpro Review Companion browser extension is running: it
+    reports the exact card on the reviews page, what the user typed, and any
+    word they picked with the extension's picker. No searching needed.
+
+    Returns:
+        bridge_active: false if the extension hasn't reported anything. Then
+            fall back to find_review_card with text from the user's question.
+        stale: true if the last report is over 30 minutes old (the user may
+            have closed the tab). Confirm with the user, or use find_review_card.
+        typed_answer / submitted / correct: what the user entered, whether they
+            submitted it, and Bunpro's verdict
+        answer_check: how the typed answer compares to Bunpro's lists for this
+            card. verdict is accepted | not_wanted | wrong | unlisted, and notes
+            holds Bunpro's explanations. "unlisted" means Bunpro gives no
+            explanation, so any judgement is yours; say so.
+        picked_word: the word the user pointed at, if any. Focus the
+            explanation on it.
+        card: same shape as get_card_context.
+    """
+
+    state = bridge.store.state
+    if state is None:
+        return {
+            "bridge_active": False,
+            "message": "The browser extension hasn't reported a card. "
+            "Use find_review_card with text from the user's question.",
+        }
+
+    age = bridge.store.state_age() or 0.0
+    card = bridge.card_for_state(state, await _load_cards())
+    if card is None:
+        card = bridge.card_for_state(state, await _load_cards(refresh=True))
+    if card is None and state.sentence:
+        matches = find_cards(state.sentence, await _load_cards(), limit=1)
+        card = matches[0].card if matches else None
+
+    submitted = state.is_post_attempt
+    selection = bridge.store.fresh_selection()
+    check = bridge.check_answer(state.input, card) if card and submitted else None
+    return {
+        "bridge_active": True,
+        "stale": age > bridge.STALE_AFTER_SECONDS,
+        "seconds_since_update": round(age),
+        "typed_answer": state.input or None,
+        "submitted": submitted,
+        "correct": state.is_correct if submitted else None,
+        "answer_check": check.model_dump(mode="json") if check else None,
+        "picked_word": selection.model_dump(mode="json") if selection else None,
+        "card": card.model_dump(mode="json") if card else None,
+        "page_sentence": state.sentence if card is None else None,
+    }
+
+
 async def lookup_wanikani(word: str) -> dict[str, object]:
     """Look up WaniKani mnemonics for a Japanese word and the kanji in it.
 
@@ -139,11 +198,14 @@ async def lookup_wanikani(word: str) -> dict[str, object]:
 EXPLAIN_CARD_PROMPT = """\
 The user is in the middle of a Bunpro review and asks: {question}
 
-1. Call find_review_card with the most distinctive Japanese text from the question
-   (or English words if that's all there is). If `ambiguous` is true or nothing
-   matches, show the candidates or ask for a fragment of the sentence. Don't guess.
-2. Call get_card_context with the chosen card_id.
+1. Call get_current_card. If bridge_active is true and the result isn't stale,
+   use its card, typed_answer, answer_check and picked_word, then go to step 3.
+2. Otherwise, call find_review_card with the most distinctive Japanese text from
+   the question (or English words if that's all there is). If `ambiguous` is true
+   or nothing matches, show the candidates or ask for a fragment of the sentence.
+   Don't guess. Then call get_card_context with the chosen card_id.
 3. Answer based on what they asked:
+   - "Why was my answer wrong?": start from answer_check and Bunpro's notes.
    - Word choice ("why X, not Y?" / "would Y work?"): check accepted_answers,
      not_wanted_answers and wrong_answers first and quote Bunpro's reasoning. If Y
      isn't listed, explain from the sentence and say that's your own judgement.
@@ -164,6 +226,7 @@ def explain_card(question: str) -> str:
 def register_companion_tools(mcp: FastMCP) -> None:
     """Register review companion tools and prompts."""
 
+    _ = mcp.tool()(get_current_card)
     _ = mcp.tool()(find_review_card)
     _ = mcp.tool()(get_card_context)
     _ = mcp.tool()(lookup_wanikani)
