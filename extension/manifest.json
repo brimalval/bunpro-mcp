@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Bunpro Review Companion",
+  "version": "0.1.0",
+  "description": "Sends the Bunpro review card you're on, and words you pick, to your local bunpro-mcp server.",
+  "permissions": [
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://bunpro.jp/*",
+    "http://127.0.0.1/*",
+    "http://localhost/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://bunpro.jp/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "action": {
+    "default_title": "Bunpro Review Companion: settings"
+  }
+}

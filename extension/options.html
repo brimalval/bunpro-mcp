@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Bunpro Review Companion: settings</title>
+    <style>
+      :root { color-scheme: light dark; font: 14px/1.5 system-ui, sans-serif; }
+      body { max-width: 520px; margin: 48px auto; padding: 0 16px; }
+      h1 { font-size: 20px; margin-bottom: 4px; }
+      p.lede { margin-top: 0; opacity: 0.75; }
+      label { display: block; margin-top: 16px; font-weight: 600; }
+      input { width: 100%; box-sizing: border-box; margin-top: 4px; padding: 8px; font: inherit; }
+      .row { display: flex; gap: 8px; margin-top: 20px; }
+      button { padding: 8px 14px; font: inherit; cursor: pointer; }
+      #status { margin-top: 16px; min-height: 1.5em; }
+      .ok { color: #16a34a; }
+      .error { color: #dc2626; }
+      code { font-size: 13px; }
+    </style>
+  </head>
+  <body>
+    <h1>Bunpro Review Companion</h1>
+    <p class="lede">
+      Sends the card you're reviewing, and words you pick, to your local bunpro-mcp server.
+    </p>
+
+    <label for="serverUrl">Server URL</label>
+    <input id="serverUrl" type="url" placeholder="http://127.0.0.1:8000" />
+
+    <label for="secret">Shared secret</label>
+    <input id="secret" type="password" autocomplete="off" placeholder="BUNPRO_COMPANION_SECRET from .env" />
+
+    <div class="row">
+      <button id="save" type="button">Save</button>
+      <button id="test" type="button">Test connection</button>
+    </div>
+    <div id="status" role="status"></div>
+
+    <script src="options.js"></script>
+  </body>
+</html>

@@ -1,0 +1,74 @@
+::highlight(bpc-pick) {
+  background-color: rgba(250, 204, 21, 0.55);
+  color: inherit;
+}
+
+html.bpc-picking,
+html.bpc-picking * {
+  cursor: crosshair !important;
+}
+
+.bpc-pill {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 2147483646;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid rgba(127, 127, 127, 0.35);
+  border-radius: 999px;
+  background: rgba(24, 24, 27, 0.85);
+  color: #f4f4f5;
+  font: 500 12px/1.4 system-ui, sans-serif;
+  cursor: pointer !important;
+  opacity: 0.55;
+  transition: opacity 120ms ease;
+}
+
+.bpc-pill:hover,
+.bpc-pill.bpc-active {
+  opacity: 1;
+}
+
+.bpc-pill.bpc-active {
+  border-color: rgb(250, 204, 21);
+}
+
+.bpc-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #a1a1aa;
+}
+
+.bpc-pill[data-status="ok"] .bpc-dot {
+  background: #22c55e;
+}
+
+.bpc-pill[data-status="error"] .bpc-dot {
+  background: #ef4444;
+}
+
+.bpc-toast {
+  position: fixed;
+  left: 16px;
+  bottom: 56px;
+  z-index: 2147483647;
+  max-width: 360px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(24, 24, 27, 0.92);
+  color: #f4f4f5;
+  font: 13px/1.4 system-ui, sans-serif;
+  transition: opacity 400ms ease;
+}
+
+.bpc-toast-error {
+  background: rgba(127, 29, 29, 0.95);
+}
+
+.bpc-toast-hide {
+  opacity: 0;
+}
