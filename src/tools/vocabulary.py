@@ -189,7 +189,7 @@ async def _search_vocab_fallback_payload(
 
 
 async def get_vocab_level() -> dict[str, object]:
-    """Get vocabulary progress by JLPT level.
+    """(Secondary tool: not needed when explaining a review card.) Get vocabulary progress by JLPT level.
 
     Retrieves vocabulary learning progress broken down by JLPT level (N5-N1).
     This shows how many vocabulary items have been learned at each proficiency

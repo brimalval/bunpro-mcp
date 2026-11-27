@@ -30,7 +30,7 @@ async def _bunpro_client() -> AsyncGenerator[BunproClient, None]:
 
 
 async def get_study_configuration() -> dict[str, object]:
-    """Get user's deck and study configuration settings.
+    """(Secondary tool: not needed when explaining a review card.) Get user's deck and study configuration settings.
 
     QUICK REFERENCE:
     - Want deck settings? → Use get_study_configuration()  ← YOU ARE HERE
@@ -80,7 +80,7 @@ async def get_study_configuration() -> dict[str, object]:
 
 
 async def get_due_count() -> dict[str, object]:
-    """Get count of items currently due for review.
+    """(Secondary tool: not needed when explaining a review card.) Get count of items currently due for review.
 
     QUICK REFERENCE:
     - Want deck settings? → Use get_study_configuration()
@@ -125,45 +125,22 @@ async def get_due_count() -> dict[str, object]:
 
 
 async def get_pending_reviews() -> dict[str, object]:
-    """Get pending review items with full details.
+    """Raw dump of the current review session (large). Prefer find_review_card.
 
-    QUICK REFERENCE:
-    - Want deck settings? → Use get_study_configuration()
-    - Want due counts only? → Use get_due_count()
-    - Want actual items to review? → Use get_pending_reviews()  ← YOU ARE HERE
+    To find or explain a card the user is reviewing, use find_review_card and
+    get_card_context instead: they search this same data and return a compact,
+    cleaned-up card. Use this raw tool only for debugging or for fields those
+    tools don't expose. Cached for 30 minutes per token.
 
-    Returns actual items ready for review, including study questions,
-    answers, and context. This is the primary tool for accessing content
-    that needs to be reviewed.
-
-    Use this tool when you need to:
-    - Get actual items to review with full content
-    - See study questions and correct answers
-    - Access example sentences and audio
-    - Review detailed vocab/grammar information
-    - Resume an interrupted review session
-
-    Args:
-        None
-
-    Returns:
-        A dictionary containing:
-        - review_session_id: Identifier for the active session (if any)
-        - pending_attempt: List of pending review items, each with:
-            - study_question: The question/prompt with cloze input
-            - answer: Correct answer
-            - kanji_answer: Answer with kanji
-            - nuance: Grammar/vocab nuance explanation
-            - translation: English translation
-            - audio_url: Pronunciation audio link
-            - reviewable: Full vocab/grammar details
-        - pending_wrapup: List of pending wrap-up payloads
-        - total_pending_attempt_count: Count of pending attempts
-        - total_pending_wrapup_count: Count of pending wrap-ups
-
-    Related tools:
-    - get_study_configuration(): For deck configuration settings
-    - get_due_count(): For summary statistics only (NOT actual items)
+    Returns the Bunpro quiz_index payload:
+        - review_session_id
+        - pending_attempt: cards not yet answered this session
+        - pending_wrapup: cards answered but not yet wrapped up
+        - total_pending_attempt_count, total_pending_wrapup_count
+    Each card is {"data": review | ghost_review, "included": [study_question,
+    vocab | grammar_point]}. The study_question holds content (sentence with
+    ____), answer, kanji_answer, alternate_grammar, alternate_answers,
+    wrong_answers and translation.
     """
 
     async def _fetch_reviews() -> dict[str, object]:

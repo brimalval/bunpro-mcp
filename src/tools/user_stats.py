@@ -47,7 +47,7 @@ async def _fetch_stats(endpoint: str, model: type[ModelT]) -> dict[str, object]:
 
 
 async def get_user_stats() -> dict[str, object]:
-    """Get comprehensive user statistics from Bunpro.
+    """(Secondary tool: not needed when explaining a review card.) Get comprehensive user statistics from Bunpro.
 
     Retrieves base statistics including review counts, streaks, SRS distribution,
     and recent activity. This is the primary overview of user progress.
@@ -80,7 +80,7 @@ async def get_user_stats() -> dict[str, object]:
 
 
 async def get_jlpt_progress() -> dict[str, object]:
-    """Get JLPT (Japanese Language Proficiency Test) level progress.
+    """(Secondary tool: not needed when explaining a review card.) Get JLPT (Japanese Language Proficiency Test) level progress.
 
     Retrieves progress breakdown by JLPT level (N5 through N1), showing how
     much vocabulary and grammar the user has learned at each level.
@@ -112,7 +112,7 @@ async def get_jlpt_progress() -> dict[str, object]:
 async def get_srs_forecast(
     granularity: Literal["daily", "hourly"] = "daily",
 ) -> dict[str, object]:
-    """Get Spaced Repetition System (SRS) review forecast.
+    """(Secondary tool: not needed when explaining a review card.) Get Spaced Repetition System (SRS) review forecast.
 
     Predicts how many reviews will be due at future time points. Use this to
     plan study sessions and understand upcoming workload.

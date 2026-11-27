@@ -133,7 +133,7 @@ async def _fetch_reading_passages() -> list[dict[str, object]]:
 
 
 async def get_reading_passages() -> dict[str, object]:
-    """Retrieve all available Japanese reading passages from Bunpro.
+    """(Secondary tool: not needed when explaining a review card.) Retrieve all available Japanese reading passages from Bunpro.
 
     Fetches the complete collection of reading comprehension passages available
     in the user's Bunpro account. These are longer-form Japanese texts designed
@@ -174,7 +174,7 @@ async def get_reading_passages() -> dict[str, object]:
 
 
 async def search_reading_passages(query: str) -> dict[str, object]:
-    """Search reading passages by keyword in Japanese or English.
+    """(Secondary tool: not needed when explaining a review card.) Search reading passages by keyword in Japanese or English.
 
     Filters the user's reading passage collection by matching the query against
     all text content (titles, excerpts, Japanese text, English translations).
