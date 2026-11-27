@@ -1,0 +1,530 @@
+{
+  "review_session_id": 1,
+  "pending_attempt": [
+    {
+      "data": {
+        "id": "14574815",
+        "type": "ghost_review",
+        "attributes": {
+          "id": 14574815,
+          "study_question_id": 2052,
+          "reviewable_type": "GrammarPoint",
+          "reviewable_id": 64,
+          "streak": 3,
+          "default_input_type": "Cloze",
+          "is_slain": false,
+          "next_review": "2026-11-27T06:00:00.000Z",
+          "user_synonyms": ""
+        },
+        "relationships": {
+          "study_question": {
+            "data": {
+              "id": "2052",
+              "type": "study_question"
+            }
+          },
+          "reviewable": {
+            "data": {
+              "id": "64",
+              "type": "grammar_point"
+            }
+          }
+        }
+      },
+      "included": [
+        {
+          "id": "2052",
+          "type": "study_question",
+          "attributes": {
+            "id": 2052,
+            "content": "涼（すず）しく____、スポーツ<span class=\"gp-popout\" data-gp-id=\"21\">を</span>し<span class=\"gp-popout\" data-gp-id=\"59\">たい</span>。",
+            "answer": "なってから",
+            "alternate_grammar": [],
+            "kanji_answer": "なってから",
+            "kanji_alt_grammar": [],
+            "male_audio_url": "https://dk3kgylsgq3k1.cloudfront.net/audio/N5/Lesson7/64/male_audio/10-涼しくなってからスポーツをしたい.mp3",
+            "female_audio_url": "https://dk3kgylsgq3k1.cloudfront.net/audio/grammar/n5/涼しくなってから、スポーツをしたい。.mp3",
+            "word_prompt": "な<span class='gp-popout' data-gp-id='26'>る</span>",
+            "question_type": "cloze",
+            "sentence_order": 8,
+            "validation_status": "validated",
+            "level": "",
+            "has_tts_audio": false,
+            "alternate_answers": {
+              "なったら": {
+                "en": "たら is used to indicate that the second event is a result of the first, and has the nuance of 'when' or 'if'. We are looking for a grammar point that indicates that one event follows another."
+              },
+              "なりしだい": {
+                "en": "Although this is used to list actions in sequence, this is used to express that something happened immediately after another action. We are looking for a grammar point that is used to indicate that the second action was taken after the first and carries the meaning of 'once (A) happens, (B)', or 'after doing (A), (B)'."
+              },
+              "なるなり": {
+                "en": "なり is used to convey that (B) happened the moment (A) happened. We are looking for a grammar point that is used to indicate that the second action was taken after the first and carries the meaning of 'once (A) happens, (B)', or 'after doing (A), (B)'."
+              }
+            },
+            "wrong_answers": {
+              "なったあと": {
+                "en": "Although this is similar, あとで simply indicates that the second action occurred after the first, without implying connection between the two actions. We are looking for a grammar point that is used to indicate that the second action was taken after the first and carries the meaning of 'once (A) happens, (B)', or 'after doing (A), (B)'."
+              },
+              "なったから": {
+                "en": "When から is paired with the past form of a verb, it carries the nuance of 'because' or 'since'. To create a structure that carries the nuance of 'once (A) happens, (B)', or 'after doing (A), (B)', the verb must be conjugated using the て-form."
+              },
+              "なって": {
+                "en": "Although て is used to list actions in sequence, for this question, it would sound more natural to include something that emphasizes the sequence."
+              },
+              "なると": {
+                "en": "Using と here would change the nuance of this to 'if you do (A), (B)'. We are looking for a grammar point that is used to indicate that the second action was taken after the first and carries the meaning of 'once (A) happens, (B)', or 'after doing (A), (B)'."
+              }
+            },
+            "sentenceable_type": "GrammarPoint",
+            "sentenceable_id": 64,
+            "raw": "<span data-gp-id=\"57,64\" data-vocab-id=\"761\">涼（すず）しくなってから</span>、<span data-vocab-id=\"134\">スポーツ</span><span data-gp-id=\"21\">を</span><span data-gp-id=\"59\" data-vocab-id=\"138\">したい</span>。",
+            "translation": "<strong>Once it becomes</strong> cooler, I want to play sports.",
+            "tense": "Emphasis on order",
+            "extra_info": "",
+            "has_been_translated": true
+          },
+          "relationships": {
+            "sentenceable": {
+              "data": {
+                "id": "64",
+                "type": "grammar_point"
+              }
+            }
+          }
+        },
+        {
+          "id": "64",
+          "type": "grammar_point",
+          "attributes": {
+            "id": 64,
+            "level": "JLPT5",
+            "lesson_id": 7,
+            "part_of_speech": "表現",
+            "register": "一般",
+            "word_type": "格助詞",
+            "slug": "てから",
+            "nuance": "(B)が(A)の後（のち）に始（はじ）まったということを</strong>具体的（ぐたいてき）に</strong>示（しめ）す表現（ひょうげん）。",
+            "grammar_order": 87,
+            "discourse_link": "https://community.bunpro.jp/t/grammar-discussion/1155",
+            "type_snake": "grammar_point",
+            "type_pascal": "GrammarPoint",
+            "next_grammar_point": {
+              "id": 770,
+              "title": "Verb + て+ B",
+              "slug": "verb-て-b"
+            },
+            "previous_grammar_point": {
+              "id": 764,
+              "title": "ている②",
+              "slug": "ている2"
+            },
+            "lesson_count": "6/13",
+            "title": "てから",
+            "furigana": "～てから",
+            "meaning": "Once...is done, Once...happens, After doing",
+            "nuance_translation": "A phrase used <strong>specifically</strong> to show that (B) <strong>only started after</strong> (A).",
+            "rare_kanji_warning": null,
+            "caution": null,
+            "polite_structure": null,
+            "casual_structure": "<span class='gp-popout' data-gp-id='416'>Verb［て］</span>+ <strong><span class='gp-popout' data-gp-id='52'>から</span></strong>",
+            "part_of_speech_translation": "Expression",
+            "register_translation": "Standard",
+            "word_type_translation": "Case Marking Particle",
+            "metadata": "てから, でから, tekara, dekara, expression, case-marking particle,"
+          },
+          "relationships": {}
+        }
+      ]
+    },
+    {
+      "data": {
+        "id": "67893636",
+        "type": "review",
+        "attributes": {
+          "id": 67893636,
+          "streak": 8,
+          "next_review": "2026-11-26T16:00:00.000Z",
+          "complete": true,
+          "is_fsrs": false,
+          "is_recurring_mastered": false,
+          "review_misses": 0,
+          "started_studying_at": "2026-10-04T10:00:00.000Z",
+          "reviewable_id": 1096,
+          "reviewable_type": "Vocab",
+          "default_input_type": "Cloze",
+          "user_synonyms": "",
+          "created_at": "2026-10-04T10:56:08.943Z",
+          "updated_at": "2026-11-02T17:16:15.721Z",
+          "accuracy": 100,
+          "times_studied": 8,
+          "ghost_count": 0
+        },
+        "relationships": {
+          "study_question": {
+            "data": {
+              "id": "20124",
+              "type": "study_question"
+            }
+          },
+          "reviewable": {
+            "data": {
+              "id": "1096",
+              "type": "vocab"
+            }
+          }
+        }
+      },
+      "included": [
+        {
+          "id": "20124",
+          "type": "study_question",
+          "attributes": {
+            "id": 20124,
+            "content": "<span class=\"vocab-popout\" data-vocab-id=\"349\">僕（ぼく）</span>の<span class=\"vocab-popout\" data-vocab-id=\"492\">好（す）き</span>な<span class=\"vocab-popout\" data-vocab-id=\"914\">色（いろ）</span>は<span class=\"vocab-popout\" data-vocab-id=\"1096\">____</span>です。",
+            "answer": "くろ",
+            "alternate_grammar": [],
+            "kanji_answer": "黒（くろ）",
+            "kanji_alt_grammar": [],
+            "male_audio_url": "https://dk3kgylsgq3k1.cloudfront.net/audio/vocab/tts/僕の好きな色は黒です。-male.mp3",
+            "female_audio_url": "https://dk3kgylsgq3k1.cloudfront.net/audio/vocab/tts/僕の好きな色は黒です。-female.mp3",
+            "word_prompt": null,
+            "question_type": "cloze",
+            "sentence_order": 0,
+            "validation_status": "validated",
+            "level": "N5",
+            "has_tts_audio": true,
+            "alternate_answers": {
+              "くろい": {
+                "en": "Let's use the noun form here."
+              }
+            },
+            "wrong_answers": {
+              "くろい": {
+                "en": "To say 'black' you would use くろ or くろいろ"
+              }
+            },
+            "sentenceable_type": "Vocab",
+            "sentenceable_id": 1096,
+            "raw": "",
+            "translation": "My favorite color is <strong>black</strong>.",
+            "tense": "",
+            "extra_info": "",
+            "has_been_translated": true
+          },
+          "relationships": {
+            "sentenceable": {
+              "data": {
+                "id": "1096",
+                "type": "vocab"
+              }
+            }
+          }
+        },
+        {
+          "id": "1096",
+          "type": "vocab",
+          "attributes": {
+            "id": 1096,
+            "title": "黒",
+            "jlpt_level": "N5",
+            "furigana": "黒（くろ）",
+            "kana": "くろ",
+            "slug": "黒",
+            "pitch_accent_stress": "HL",
+            "frequency_anime": 1449,
+            "frequency_novels": 943,
+            "frequency_general": 914,
+            "frequency_netflix": 1107,
+            "frequency_dictionary": 869,
+            "female_audio_url": "https://dk3kgylsgq3k1.cloudfront.net/audio/vocab/pronunciation/黒-female.mp3",
+            "male_audio_url": "https://dk3kgylsgq3k1.cloudfront.net/audio/vocab/pronunciation/黒-male.mp3",
+            "has_tts_audio": true,
+            "jmdict_id": 1287410,
+            "jmdict_pos": [
+              "n",
+              "adj-no"
+            ],
+            "wrong_answers": "",
+            "nuance": "一切（いっさい）光（ひかり）がないということを連想（れんそう）させる色（いろ）。",
+            "type_snake": "vocab",
+            "type_pascal": "Vocab",
+            "meaning": "black",
+            "accepted_answers": "black,black go stone,guilt,guilty person",
+            "nuance_translation": "A color that is associated with a complete lack of any light."
+          },
+          "relationships": {
+            "study_questions": {
+              "data": [
+                {
+                  "id": "166638",
+                  "type": "study_question"
+                },
+                {
+                  "id": "20119",
+                  "type": "study_question"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "data": {
+        "id": "68656474",
+        "type": "review",
+        "attributes": {
+          "id": 68656474,
+          "streak": 7,
+          "next_review": "2026-11-26T11:00:00.000Z",
+          "complete": true,
+          "is_fsrs": false,
+          "is_recurring_mastered": false,
+          "review_misses": 0,
+          "started_studying_at": "2026-10-14T12:00:00.000Z",
+          "reviewable_id": 1277,
+          "reviewable_type": "Vocab",
+          "default_input_type": "Cloze",
+          "user_synonyms": "",
+          "created_at": "2026-10-14T12:57:38.868Z",
+          "updated_at": "2026-11-14T12:53:42.492Z",
+          "accuracy": 88,
+          "times_studied": 9,
+          "ghost_count": 0
+        },
+        "relationships": {
+          "study_question": {
+            "data": {
+              "id": "176195",
+              "type": "study_question"
+            }
+          },
+          "reviewable": {
+            "data": {
+              "id": "1277",
+              "type": "vocab"
+            }
+          }
+        }
+      },
+      "included": [
+        {
+          "id": "176195",
+          "type": "study_question",
+          "attributes": {
+            "id": 176195,
+            "content": "この____は、私（わたし）の祖父（そふ）からです。",
+            "answer": "テキスト",
+            "alternate_grammar": [],
+            "kanji_answer": "",
+            "kanji_alt_grammar": [],
+            "male_audio_url": "https://dk3kgylsgq3k1.cloudfront.net/audio/vocab/tts/このテキストは、私の祖父からです。-male.mp3",
+            "female_audio_url": "https://dk3kgylsgq3k1.cloudfront.net/audio/vocab/tts/このテキストは、私の祖父からです。-female.mp3",
+            "word_prompt": "",
+            "question_type": "cloze",
+            "sentence_order": 0,
+            "validation_status": "validated",
+            "level": "N4",
+            "has_tts_audio": true,
+            "alternate_answers": {},
+            "wrong_answers": {},
+            "sentenceable_type": "Vocab",
+            "sentenceable_id": 1277,
+            "raw": "",
+            "translation": "This <strong>textbook</strong> is from my grandfather.",
+            "tense": "",
+            "extra_info": "",
+            "has_been_translated": true
+          },
+          "relationships": {
+            "sentenceable": {
+              "data": {
+                "id": "1277",
+                "type": "vocab"
+              }
+            }
+          }
+        },
+        {
+          "id": "1277",
+          "type": "vocab",
+          "attributes": {
+            "id": 1277,
+            "title": "テキスト",
+            "jlpt_level": "N4",
+            "furigana": "テキスト",
+            "kana": "テキスト",
+            "slug": "テキスト",
+            "pitch_accent_stress": "HLLL",
+            "frequency_anime": 25540,
+            "frequency_novels": 10341,
+            "frequency_general": 4154,
+            "frequency_netflix": 28326,
+            "frequency_dictionary": 19131,
+            "female_audio_url": "https://dk3kgylsgq3k1.cloudfront.net/audio/vocab/pronunciation/テキスト-female.mp3",
+            "male_audio_url": "https://dk3kgylsgq3k1.cloudfront.net/audio/vocab/pronunciation/テキスト-male.mp3",
+            "has_tts_audio": true,
+            "jmdict_id": 1079290,
+            "jmdict_pos": [
+              "n"
+            ],
+            "wrong_answers": "",
+            "nuance": "情報（じょうほう）やアイデアを伝（つた）えるために書（か）かれた、又（また）は印刷（いんさつ）されたものを示（しめ）す外来語（がいらいご）。教育（きょういく）のために使（つか）われる教科書（きょうかしょ）。",
+            "type_snake": "vocab",
+            "type_pascal": "Vocab",
+            "meaning": "text, textbook",
+            "accepted_answers": "text,textbook",
+            "nuance_translation": "A non-Japanese word for written or printed words that convey information or ideas. A book used for educational purposes."
+          },
+          "relationships": {
+            "study_questions": {
+              "data": [
+                {
+                  "id": "176195",
+                  "type": "study_question"
+                },
+                {
+                  "id": "160128",
+                  "type": "study_question"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "pending_wrapup": [
+    {
+      "data": {
+        "id": "68583651",
+        "type": "review",
+        "attributes": {
+          "id": 68583651,
+          "streak": 5,
+          "next_review": "2026-11-25T16:00:00.000Z",
+          "complete": true,
+          "is_fsrs": false,
+          "is_recurring_mastered": false,
+          "review_misses": 1,
+          "started_studying_at": "2026-10-13T15:00:00.000Z",
+          "reviewable_id": 1818,
+          "reviewable_type": "Vocab",
+          "default_input_type": "Cloze",
+          "user_synonyms": "",
+          "created_at": "2026-10-13T15:09:36.902Z",
+          "updated_at": "2026-11-26T14:07:52.650Z",
+          "accuracy": 58,
+          "times_studied": 17,
+          "ghost_count": 0
+        },
+        "relationships": {
+          "study_question": {
+            "data": {
+              "id": "14694",
+              "type": "study_question"
+            }
+          },
+          "reviewable": {
+            "data": {
+              "id": "1818",
+              "type": "vocab"
+            }
+          }
+        }
+      },
+      "included": [
+        {
+          "id": "14694",
+          "type": "study_question",
+          "attributes": {
+            "id": 14694,
+            "content": "転（ころ）んだ時（とき）に前歯（まえば）を地面（じめん）にぶつけてしまい、二（に）本（ほん）も歯（は）が____てしまった。",
+            "answer": "おれ",
+            "alternate_grammar": [
+              "おれる"
+            ],
+            "kanji_answer": "折（お）れ",
+            "kanji_alt_grammar": [
+              "折（お）れる"
+            ],
+            "male_audio_url": "https://dk3kgylsgq3k1.cloudfront.net/audio/vocab/tts/転んだ時に前歯を地面にぶつけてしまい、二本も歯が折れてしまった。-male.mp3",
+            "female_audio_url": "https://dk3kgylsgq3k1.cloudfront.net/audio/vocab/tts/転んだ時に前歯を地面にぶつけてしまい、二本も歯が折れてしまった。-female.mp3",
+            "word_prompt": "",
+            "question_type": "cloze",
+            "sentence_order": 2,
+            "validation_status": "validated",
+            "level": "N4",
+            "has_tts_audio": true,
+            "alternate_answers": {},
+            "wrong_answers": {},
+            "sentenceable_type": "Vocab",
+            "sentenceable_id": 1818,
+            "raw": "",
+            "translation": "When I fell, I hit my front teeth on the ground and unfortunately <strong>broke</strong> two of them.",
+            "tense": "",
+            "extra_info": "",
+            "has_been_translated": true
+          },
+          "relationships": {
+            "sentenceable": {
+              "data": {
+                "id": "1818",
+                "type": "vocab"
+              }
+            }
+          }
+        },
+        {
+          "id": "1818",
+          "type": "vocab",
+          "attributes": {
+            "id": 1818,
+            "title": "折れる",
+            "jlpt_level": "N4",
+            "furigana": "折（お）れる",
+            "kana": "おれる",
+            "slug": "折れる",
+            "pitch_accent_stress": "LHL",
+            "frequency_anime": 3386,
+            "frequency_novels": 2431,
+            "frequency_general": 3943,
+            "frequency_netflix": 2887,
+            "frequency_dictionary": 6468,
+            "female_audio_url": "https://dk3kgylsgq3k1.cloudfront.net/audio/vocab/pronunciation/折れる-female.mp3",
+            "male_audio_url": "https://dk3kgylsgq3k1.cloudfront.net/audio/vocab/pronunciation/折れる-male.mp3",
+            "has_tts_audio": true,
+            "jmdict_id": 1385920,
+            "jmdict_pos": [
+              "v1",
+              "vi"
+            ],
+            "wrong_answers": "",
+            "nuance": "物（もの）などが壊（こわ）れたりかけたりすること。",
+            "type_snake": "vocab",
+            "type_pascal": "Vocab",
+            "meaning": "to break, to be broken, to snap, to fracture, to be folded, to give in, to back down, to yield, to submit, to turn (a corner)",
+            "accepted_answers": "to break, to be broken, to snap, to fracture, to be folded, to give in, to back down, to yield, to submit, to turn a corner, break, be broken, snap, fracture, be folded, give in, back down, yield, submit, turn a corner, to be snapped, to be fractured",
+            "nuance_translation": "To become damaged or fractured, often referring to objects."
+          },
+          "relationships": {
+            "study_questions": {
+              "data": [
+                {
+                  "id": "169521",
+                  "type": "study_question"
+                },
+                {
+                  "id": "169528",
+                  "type": "study_question"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "total_pending_attempt_count": 3,
+  "total_pending_wrapup_count": 1
+}
