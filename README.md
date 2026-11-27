@@ -27,6 +27,8 @@ This is a personal learning project, built to explore how MCP servers work and t
 - `BUNPRO_JWT` (legacy alias): backward-compatible fallback for `BUNPRO_FRONTEND_API_TOKEN`.
 - `WANIKANI_API_TOKEN` (optional): a WaniKani personal access token for `lookup_wanikani`. Create it at wanikani.com → Settings → API Tokens and leave every permission box unticked (read-only is enough). Free accounts only get content up to level 3; higher-level subjects come back as `locked`.
 - `BUNPRO_COMPANION_SECRET` (optional): shared secret for the browser extension bridge (`/companion/*`). If unset, the bridge is disabled.
+- `BUNPRO_CHAT_MODEL` (optional): model for the in-browser chat (passed to `claude --model`). Defaults to Claude Code's default.
+- `BUNPRO_CLAUDE_BIN` (optional): path to the `claude` executable, if it isn't on the server's `PATH`.
 - `BUNPRO_API_BASE_URL` (optional): override the Bunpro API root (defaults to built-in client value).
 - `BUNPRO_HOST` (optional): host the server listens on (defaults to `127.0.0.1`).
 - `BUNPRO_PORT` (optional): port the server listens on (defaults to `8000`).
@@ -67,17 +69,21 @@ Main tools:
 The other tools (stats, JLPT progress, SRS forecast, reading passages, vocab search) are still available, but you don't need them to explain a card.
 
 ## Browser extension (optional)
-`extension/` is a Chromium (MV3) extension for Brave/Chrome. On bunpro.jp/reviews it:
+`extension/` is a Manifest V3 extension for Chromium browsers (Brave, Chrome, Edge). On bunpro.jp/reviews it:
 
 - **Tracks the current card automatically.** It reads Bunpro's quiz state (the card on screen, what you typed, whether it was correct) and sends it to the local server, so `get_current_card` knows exactly what you're looking at. You don't need to paste anything.
 - **Has a word picker.** Press **Alt+Shift+P** or click the "Pick word" pill in the bottom-left corner, hover a word (it's highlighted), then click it. If you already have text selected, the shortcut sends the selection instead. Esc cancels.
 
-Then ask Claude Code something like "explain this" or "why was my answer wrong?".
+- **Has a chat panel.** Click the extension's toolbar icon or press **Alt+Shift+K** to open the chat in the browser's side panel. It knows the card on screen, what you typed, and any word you picked. The quick buttons cover the common questions ("Explain this card", "Why was I wrong?", "Help me remember", "Explain the grammar"). **New** starts a fresh conversation.
+
+You can also ask in Claude Code instead, e.g. "explain this" or "why was my answer wrong?".
+
+**How the chat works:** the panel sends your message to the local server, which runs Claude Code in headless mode (`claude -p`) on your own Claude login, so no API key is needed. The reply streams back as it's written. Claude Code runs locked down: it can use only the bunpro tools (no shell, no file access), ignores your personal Claude Code settings and hooks, and runs in `~/.cache/bunpro-mcp/chat` so it doesn't pick up any project files. Follow-up messages continue the same conversation. Replies count toward your Claude plan's usage. In Chromium the chat opens in the side panel; browsers without one get a pop-out window. The panel is a plain page, so a Firefox sidebar can reuse it later.
 
 Setup:
 1. Set `BUNPRO_COMPANION_SECRET` in `.env` to a long random string and restart the server.
 2. Open `brave://extensions` (or `chrome://extensions`), turn on **Developer mode**, click **Load unpacked**, and choose the `extension/` folder. From WSL that's `\\wsl.localhost\<distro>\<path-to-repo>\extension`. If the browser won't load from that path, copy the folder to a Windows directory and load it from there.
-3. Click the extension's toolbar icon to open its settings. Leave the server URL as `http://127.0.0.1:8000`, paste the secret, then click **Test connection**.
+3. Open the extension's settings (the ⚙ button in the chat panel, or right-click the toolbar icon → Options). Leave the server URL as `http://127.0.0.1:8000`, paste the secret, then click **Test connection**.
 
 The pill's dot is green when reports reach the server and red when they don't. Hover it to see why. The extension only talks to `127.0.0.1`/`localhost`, sends nothing anywhere else, and the server keeps only the latest state, in memory.
 
