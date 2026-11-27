@@ -26,6 +26,7 @@ This is a personal learning project, built to explore how MCP servers work and t
 - `BUNPRO_FRONTEND_API_TOKEN` (preferred): Bunpro frontend API token used by every tool when no request cookie is present.
 - `BUNPRO_JWT` (legacy alias): backward-compatible fallback for `BUNPRO_FRONTEND_API_TOKEN`.
 - `WANIKANI_API_TOKEN` (optional): a WaniKani personal access token for `lookup_wanikani`. Create it at wanikani.com → Settings → API Tokens and leave every permission box unticked (read-only is enough). Free accounts only get content up to level 3; higher-level subjects come back as `locked`.
+- `BUNPRO_COMPANION_SECRET` (optional): shared secret for the browser extension bridge (`/companion/*`). If unset, the bridge is disabled.
 - `BUNPRO_API_BASE_URL` (optional): override the Bunpro API root (defaults to built-in client value).
 - `BUNPRO_HOST` (optional): host the server listens on (defaults to `127.0.0.1`).
 - `BUNPRO_PORT` (optional): port the server listens on (defaults to `8000`).
@@ -56,6 +57,7 @@ Help me remember 折れる
 ```
 
 Main tools:
+- `get_current_card()`: the card on screen right now, via the browser extension (below). Returns your typed answer, a check of that answer against Bunpro's lists (`accepted` / `not_wanted` / `wrong` / `unlisted`, with Bunpro's explanation), and any word you picked. Without the extension it returns `bridge_active: false`.
 - `find_review_card(query, limit=5, refresh=False)`: matches a sentence fragment, answer word, title or English text against every card in the current session (unanswered and just answered). It sets `ambiguous` when the top matches are close.
 - `get_card_context(card_id)`: the full card. Includes the sentence (with the blank, filled in, and translated), the hint, `accepted_answers`, `not_wanted_answers`, `wrong_answers`, the target vocab or grammar, `grammar_ids` and SRS stats.
 - `get_grammar_point(id_or_slug)`: Bunpro's explanation for a grammar point. Pass it an id from `grammar_ids`.
@@ -63,6 +65,21 @@ Main tools:
 - Prompt `explain_card(question)`: runs the whole workflow (find → confirm → context → explain).
 
 The other tools (stats, JLPT progress, SRS forecast, reading passages, vocab search) are still available, but you don't need them to explain a card.
+
+## Browser extension (optional)
+`extension/` is a Chromium (MV3) extension for Brave/Chrome. On bunpro.jp/reviews it:
+
+- **Tracks the current card automatically.** It reads Bunpro's quiz state (the card on screen, what you typed, whether it was correct) and sends it to the local server, so `get_current_card` knows exactly what you're looking at. You don't need to paste anything.
+- **Has a word picker.** Press **Alt+Shift+P** or click the "Pick word" pill in the bottom-left corner, hover a word (it's highlighted), then click it. If you already have text selected, the shortcut sends the selection instead. Esc cancels.
+
+Then ask Claude Code something like "explain this" or "why was my answer wrong?".
+
+Setup:
+1. Set `BUNPRO_COMPANION_SECRET` in `.env` to a long random string and restart the server.
+2. Open `brave://extensions` (or `chrome://extensions`), turn on **Developer mode**, click **Load unpacked**, and choose the `extension/` folder. From WSL that's `\\wsl.localhost\<distro>\<path-to-repo>\extension`. If the browser won't load from that path, copy the folder to a Windows directory and load it from there.
+3. Click the extension's toolbar icon to open its settings. Leave the server URL as `http://127.0.0.1:8000`, paste the secret, then click **Test connection**.
+
+The pill's dot is green when reports reach the server and red when they don't. Hover it to see why. The extension only talks to `127.0.0.1`/`localhost`, sends nothing anywhere else, and the server keeps only the latest state, in memory.
 
 ## Using OpenCode (MCP client)
 [OpenCode](https://opencode.ai) can connect to this server as an MCP client. The server runs at `http://127.0.0.1:8000/mcp` by default.
