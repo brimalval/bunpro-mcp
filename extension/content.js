@@ -19,6 +19,7 @@
   let observed = null;
   let observer = null;
   let watchTimer = null;
+  let heartbeatTimer = null;
   let lastSent = "";
   let lastState = null;
   let debounce = null;
@@ -104,6 +105,7 @@
 
   function teardown() {
     clearInterval(watchTimer);
+    clearInterval(heartbeatTimer);
     clearTimeout(debounce);
     observer?.disconnect();
     stopPicker();
@@ -358,5 +360,13 @@
   // Bunpro is a single-page app: the reviews view (and its metadata element)
   // can appear or be replaced without a page load.
   watchTimer = setInterval(watch, 1000);
+  // Re-send the visible card now and then, so the server recovers its state
+  // after a restart without waiting for the next card.
+  heartbeatTimer = setInterval(() => {
+    if (observed && document.visibilityState === "visible") {
+      lastSent = "";
+      scheduleReport();
+    }
+  }, 30000);
   watch();
 })();

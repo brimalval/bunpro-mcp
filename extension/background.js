@@ -32,7 +32,20 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   return true; // async response
 });
 
-chrome.action.onClicked.addListener(() => chrome.runtime.openOptionsPage());
+// The toolbar icon (and Alt+Shift+K) opens the chat. Chromium browsers show it
+// in the side panel; browsers without one get a small pop-out window instead.
+if (chrome.sidePanel?.setPanelBehavior) {
+  chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true }).catch(() => {});
+} else {
+  chrome.action.onClicked.addListener(() => {
+    chrome.windows.create({
+      url: chrome.runtime.getURL("panel.html"),
+      type: "popup",
+      width: 420,
+      height: 680,
+    });
+  });
+}
 
 // Content scripts only load into pages opened after install, so inject into
 // bunpro.jp tabs that are already open when the extension is installed or reloaded.

@@ -1,11 +1,12 @@
 {
   "manifest_version": 3,
   "name": "Bunpro Review Companion",
-  "version": "0.1.0",
-  "description": "Sends the Bunpro review card you're on, and words you pick, to your local bunpro-mcp server.",
+  "version": "0.2.0",
+  "description": "Chat about the Bunpro card you're reviewing, and send the card and picked words to your local bunpro-mcp server.",
   "permissions": [
     "storage",
-    "scripting"
+    "scripting",
+    "sidePanel"
   ],
   "host_permissions": [
     "https://bunpro.jp/*",
@@ -29,11 +30,22 @@
       "run_at": "document_idle"
     }
   ],
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "action": {
+    "default_title": "Bunpro Review Companion: open chat"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+K"
+      },
+      "description": "Open the Review Companion chat"
+    }
+  },
   "options_ui": {
     "page": "options.html",
     "open_in_tab": true
-  },
-  "action": {
-    "default_title": "Bunpro Review Companion: settings"
   }
 }

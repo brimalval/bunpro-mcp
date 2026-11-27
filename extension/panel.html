@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Review Companion</title>
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <span id="status-dot" class="dot" title="Checking connection…"></span>
+      <h1>Review Companion</h1>
+      <button id="new-chat" type="button" class="icon" title="New chat">New</button>
+      <button id="settings" type="button" class="icon" title="Settings" aria-label="Settings">⚙</button>
+    </header>
+
+    <main id="log" aria-live="polite">
+      <div id="empty" class="empty">
+        <p>Ask about the card you're reviewing. I can see the card on screen, what you typed, and any word you picked.</p>
+      </div>
+    </main>
+
+    <section class="chips" aria-label="Quick questions">
+      <button type="button" data-prompt="Explain this card.">Explain this card</button>
+      <button type="button" data-prompt="Why was my answer wrong?">Why was I wrong?</button>
+      <button type="button" data-prompt="Help me remember this word.">Help me remember</button>
+      <button type="button" data-prompt="Explain the grammar in this sentence.">Explain the grammar</button>
+    </section>
+
+    <form id="composer" class="composer">
+      <textarea id="input" rows="2" placeholder="Ask about this card… (Enter to send, Shift+Enter for a new line)"></textarea>
+      <button id="send" type="submit">Send</button>
+    </form>
+
+    <script src="panel.js"></script>
+  </body>
+</html>
