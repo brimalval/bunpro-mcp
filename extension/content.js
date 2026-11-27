@@ -94,6 +94,9 @@
     lastState = state;
     const key = JSON.stringify(state);
     if (key === lastSent || state.reviewable_id === null) return;
+    // Only the tab the user can see reports, so a forgotten background tab
+    // can't overwrite the card they're actually on.
+    if (document.visibilityState !== "visible") return;
     const result = await send("state", state);
     if (result.ok) lastSent = key;
     setStatus(result.ok ? "ok" : "error", result.error);
@@ -105,6 +108,8 @@
     observer?.disconnect();
     stopPicker();
     document.removeEventListener("keydown", onShortcut, true);
+    document.removeEventListener("visibilitychange", onVisible);
+    window.removeEventListener("focus", onVisible);
     pill?.remove();
     pill = null;
     observed = null;
@@ -308,6 +313,8 @@
   }
 
   async function sendSelection(text, context) {
+    lastSent = ""; // picking on this tab makes it the authoritative card
+    await report();
     const payload = {
       text: text.slice(0, 200),
       sentence: (context || sentenceText() || "").slice(0, 500) || null,
@@ -337,7 +344,16 @@
     }
   }
 
+  function onVisible() {
+    if (document.visibilityState === "visible" && observed) {
+      lastSent = ""; // re-assert this tab's card when the user comes back to it
+      scheduleReport();
+    }
+  }
+
   document.addEventListener("keydown", onShortcut, true);
+  document.addEventListener("visibilitychange", onVisible);
+  window.addEventListener("focus", onVisible);
 
   // Bunpro is a single-page app: the reviews view (and its metadata element)
   // can appear or be replaced without a page load.

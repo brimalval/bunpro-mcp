@@ -23,23 +23,27 @@ SELECTION_TTL_SECONDS = 10 * 60
 class QuizState(BaseModel):
     """Snapshot of the reviews page, from ``#quiz-metadata-element``."""
 
-    session_id: str | None = Field(None, max_length=64)
-    reviewable_type: str | None = Field(None, max_length=32, description="e.g. 'vocab'")
+    session_id: str | None = Field(default=None, max_length=64)
+    reviewable_type: str | None = Field(
+        default=None, max_length=32, description="e.g. 'vocab'"
+    )
     reviewable_id: int | None = None
-    question_mode: str | None = Field(None, max_length=32)
-    input: str = Field("", max_length=200, description="What the user has typed")
+    question_mode: str | None = Field(default=None, max_length=32)
+    input: str = Field(
+        default="", max_length=200, description="What the user has typed"
+    )
     is_post_attempt: bool = False
     is_correct: bool = False
-    sentence: str | None = Field(None, max_length=500)
-    page_url: str | None = Field(None, max_length=500)
+    sentence: str | None = Field(default=None, max_length=500)
+    page_url: str | None = Field(default=None, max_length=500)
 
 
 class Selection(BaseModel):
     """A word the user picked on the page."""
 
     text: str = Field(min_length=1, max_length=200)
-    sentence: str | None = Field(None, max_length=500)
-    reviewable_type: str | None = Field(None, max_length=32)
+    sentence: str | None = Field(default=None, max_length=500)
+    reviewable_type: str | None = Field(default=None, max_length=32)
     reviewable_id: int | None = None
 
 
@@ -79,6 +83,18 @@ class BridgeStore:
         if self._now() - self.selection_at > SELECTION_TTL_SECONDS:
             return None
         return self.selection
+
+    def pick_is_newer_card(self) -> bool:
+        """True when the latest pick was made on a different card than the
+        stored page state, and after it. The pick is an explicit action on the
+        tab the user is looking at, so trust it over possibly stale state."""
+
+        selection = self.fresh_selection()
+        if selection is None or selection.reviewable_id is None or self.state is None:
+            return False
+        if selection.reviewable_id == self.state.reviewable_id:
+            return False
+        return (self.selection_at or 0.0) >= (self.state_at or 0.0)
 
     def clear(self) -> None:
         self.state = self.selection = None

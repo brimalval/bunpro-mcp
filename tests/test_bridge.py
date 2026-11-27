@@ -203,3 +203,66 @@ async def test_get_current_card_before_submit_has_no_verdict() -> None:
     assert result["correct"] is None
     assert result["answer_check"] is None
     assert result["card"]["target"]["title"] == "テキスト"  # type: ignore[index]
+
+
+# --- regressions: stale tab state vs. a newer pick --------------------------
+
+
+async def test_newer_pick_on_other_card_wins_over_stale_state() -> None:
+    # A background tab reported テキスト; the user then picked a word on 黒.
+    store.update_state(
+        QuizState(
+            reviewable_type="vocab",
+            reviewable_id=1277,
+            input="てきすと",
+            is_post_attempt=True,
+        )
+    )
+    store.update_selection(
+        Selection(text="色", reviewable_type="vocab", reviewable_id=1096)
+    )
+    with patch(
+        "src.api_client.BunproClient.request_json", AsyncMock(return_value=FIXTURE)
+    ):
+        result = await get_current_card()
+
+    assert result["card_source"] == "picked_word"
+    assert result["card"]["card_id"] == "review:67893636"  # type: ignore[index]
+    # The typed answer belonged to the other card, so it's not reported.
+    assert result["typed_answer"] is None
+    assert result["answer_check"] is None
+
+
+async def test_unknown_card_with_loose_sentence_is_not_guessed() -> None:
+    store.update_state(
+        QuizState(
+            reviewable_type="grammar_point",
+            reviewable_id=646,
+            sentence="折角の友達との遠足だから、たくさん遊びたい。",
+        )
+    )
+    with patch(
+        "src.api_client.BunproClient.request_json", AsyncMock(return_value=FIXTURE)
+    ):
+        result = await get_current_card()
+
+    assert result["card"] is None
+    assert result["card_source"] is None
+    assert result["page_sentence"] == "折角の友達との遠足だから、たくさん遊びたい。"
+
+
+async def test_sentence_match_requires_near_exact_text() -> None:
+    store.update_state(
+        QuizState(
+            reviewable_type="vocab",
+            reviewable_id=999999,
+            sentence="僕の好きな色はです。",  # the page sentence, blank removed
+        )
+    )
+    with patch(
+        "src.api_client.BunproClient.request_json", AsyncMock(return_value=FIXTURE)
+    ):
+        result = await get_current_card()
+
+    assert result["card_source"] == "sentence_match"
+    assert result["card"]["card_id"] == "review:67893636"  # type: ignore[index]

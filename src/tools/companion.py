@@ -13,6 +13,7 @@ from src.core import wanikani
 from src.tools.review import get_pending_reviews
 
 _AMBIGUITY_MARGIN = 0.05
+_SENTENCE_MATCH_MIN = 0.9
 
 
 async def _load_cards(refresh: bool = False) -> list[ReviewCard]:
@@ -137,6 +138,11 @@ async def get_current_card() -> dict[str, object]:
             explanation, so any judgement is yours; say so.
         picked_word: the word the user pointed at, if any. Focus the
             explanation on it.
+        card_source: how the card was identified. "page" = the card on screen;
+            "picked_word" = the card the user just picked a word on (newer than
+            the page report); "sentence_match" = near-exact match on the page
+            sentence (mention it if anything looks off); null = card not found.
+            In that case, show page_sentence and ask the user.
         card: same shape as get_card_context.
     """
 
@@ -149,27 +155,49 @@ async def get_current_card() -> dict[str, object]:
         }
 
     age = bridge.store.state_age() or 0.0
-    card = bridge.card_for_state(state, await _load_cards())
-    if card is None:
-        card = bridge.card_for_state(state, await _load_cards(refresh=True))
-    if card is None and state.sentence:
-        matches = find_cards(state.sentence, await _load_cards(), limit=1)
-        card = matches[0].card if matches else None
-
-    submitted = state.is_post_attempt
     selection = bridge.store.fresh_selection()
+    use_pick = bridge.store.pick_is_newer_card() and selection is not None
+    target = (
+        bridge.QuizState(
+            reviewable_type=selection.reviewable_type,
+            reviewable_id=selection.reviewable_id,
+            sentence=selection.sentence,
+        )
+        if use_pick and selection is not None
+        else state
+    )
+
+    card_source: str | None = "picked_word" if use_pick else "page"
+    card = bridge.card_for_state(target, await _load_cards())
+    if card is None:
+        card = bridge.card_for_state(target, await _load_cards(refresh=True))
+    if card is None and target.sentence:
+        # Last resort: a near-exact sentence match only. Never a loose guess.
+        matches = find_cards(
+            target.sentence, await _load_cards(), limit=1, min_score=_SENTENCE_MATCH_MIN
+        )
+        card = matches[0].card if matches else None
+        card_source = "sentence_match" if card else None
+    if card is None:
+        card_source = None
+
+    # Typed answer and verdict describe the page state's card; drop them when
+    # the pick points at a different card.
+    submitted = state.is_post_attempt and not use_pick
     check = bridge.check_answer(state.input, card) if card and submitted else None
     return {
         "bridge_active": True,
-        "stale": age > bridge.STALE_AFTER_SECONDS,
+        "stale": age > bridge.STALE_AFTER_SECONDS and not use_pick,
         "seconds_since_update": round(age),
-        "typed_answer": state.input or None,
+        "card_source": card_source,
+        "reviewable": {"type": target.reviewable_type, "id": target.reviewable_id},
+        "typed_answer": (state.input or None) if not use_pick else None,
         "submitted": submitted,
         "correct": state.is_correct if submitted else None,
         "answer_check": check.model_dump(mode="json") if check else None,
         "picked_word": selection.model_dump(mode="json") if selection else None,
         "card": card.model_dump(mode="json") if card else None,
-        "page_sentence": state.sentence if card is None else None,
+        "page_sentence": target.sentence if card is None else None,
     }
 
 
