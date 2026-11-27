@@ -20,6 +20,7 @@ from src.api_client import (
     set_request_frontend_api_token,
 )
 
+from src.tools.companion import register_companion_tools
 from src.tools.vocabulary import register_vocab_tools
 
 
@@ -58,7 +59,11 @@ CONFIG: Final[ServerConfig] = load_config()
 
 mcp: Final[FastMCP] = FastMCP(
     name="Bunpro MCP",
-    instructions="Provides Bunpro grammar, vocabulary, and review data via streamable HTTP tools.",
+    instructions=(
+        "Bunpro review companion. When the user asks about a card they are "
+        "reviewing, call find_review_card, then get_card_context; use "
+        "get_grammar_point and lookup_wanikani to go deeper. Read-only."
+    ),
     host=CONFIG.host,
     port=CONFIG.port,
     streamable_http_path=CONFIG.stream_path,
@@ -104,6 +109,7 @@ def _register_grammar_tools(mcp: FastMCP) -> None:
     register_fn(mcp)
 
 
+register_companion_tools(mcp)
 register_vocab_tools(mcp)
 _register_reading_tools(mcp)
 _register_grammar_tools(mcp)

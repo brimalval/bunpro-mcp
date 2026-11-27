@@ -20,6 +20,8 @@ class _CacheProtocol(Protocol):
 
     def __setitem__(self, key: str, value: object) -> None: ...
 
+    def pop(self, key: str, default: object | None = None) -> object | None: ...
+
     def clear(self) -> None: ...
 
 
@@ -52,6 +54,9 @@ class PendingReviewsCache:
     def set(self, token: str, value: object) -> None:
         key = self._hash_token(token)
         self._cache[key] = copy.deepcopy(value)
+
+    def invalidate(self, token: str) -> None:
+        _ = self._cache.pop(self._hash_token(token), None)
 
     def clear(self) -> None:
         self._cache.clear()
